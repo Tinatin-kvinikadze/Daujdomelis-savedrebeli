@@ -139,27 +139,81 @@
 
       .scroll-top {
         position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 55px;
-        height: 55px;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
-        border: none;
+        bottom: 24px;
+        right: 24px;
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        background:
+          radial-gradient(
+            circle at 32% 24%,
+            rgba(255, 255, 255, 0.38) 0%,
+            rgba(255, 255, 255, 0) 46%
+          ),
+          linear-gradient(145deg, #3d9142 0%, #2e7d32 45%, #1b5e20 100%);
+        border: 2px solid #d4af37;
         border-radius: 50%;
-        color: white;
-        font-size: 24px;
+        color: #fffdf3;
         cursor: pointer;
-        display: none;
+        display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        transition: all 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(14px);
+        box-shadow:
+          0 6px 16px rgba(27, 94, 32, 0.4),
+          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
+          inset 0 1px 1px rgba(255, 255, 255, 0.35),
+          0 0 0 3px rgba(255, 255, 255, 0.7);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease,
+          visibility 0.3s,
+          box-shadow 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
         z-index: 1000;
       }
 
-      .scroll-top:hover {
-        transform: scale(1.1);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .scroll-top svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+        transition: transform 0.2s ease;
+        pointer-events: none;
+      }
+
+      .scroll-top.visible:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 10px 20px rgba(27, 94, 32, 0.48),
+          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
+          inset 0 1px 1px rgba(255, 255, 255, 0.35),
+          0 0 0 3px rgba(255, 255, 255, 0.85);
+      }
+
+      .scroll-top:hover svg {
+        transform: translateY(-2px);
+      }
+
+      .scroll-top.visible:active {
+        transform: scale(0.93);
+      }
+
+      .scroll-top:focus-visible {
+        outline: 2px solid rgba(184, 134, 11, 0.9);
+        outline-offset: 4px;
       }
 
       .arrow-back {
@@ -622,7 +676,17 @@
     </div>
   </div>
 
-  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+  <button
+    class="scroll-top"
+    id="scrollTopBtn"
+    type="button"
+    onclick="scrollToTop()"
+    aria-label="ზედ ასვლა"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 15l6-6 6 6" />
+    </svg>
+  </button>
 
   <script>
     (function () {
@@ -641,7 +705,7 @@
       const btn = document.getElementById("scrollTopBtn");
       const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
 
-      btn.style.display = scrollTop > 300 ? "flex" : "none";
+      btn.classList.toggle("visible", scrollTop > 300);
     });
 
     function scrollToTop() {
