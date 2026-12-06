@@ -8,6 +8,14 @@
       @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700&display=swap");
       :root {
         --page-font-size: 17px;
+        --gold: #b8860b;
+        --green: #1b5e20;
+        --cream: #fffdf6;
+        --cream-deep: #fff8e1;
+        --cream-hover: #f7ecc8;
+        --line: rgba(184, 134, 11, 0.45);
+        --frame:
+          inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(184, 134, 11, 0.4);
       }
 
       * {
@@ -29,9 +37,12 @@
       .container {
         max-width: 900px;
         margin: 0 auto;
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        background: var(--cream);
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        box-shadow:
+          var(--frame),
+          0 12px 36px rgba(0, 0, 0, 0.25);
         padding: 30px;
       }
 
@@ -39,7 +50,7 @@
         text-align: center;
         margin-bottom: 24px;
         padding-bottom: 16px;
-        border-bottom: 2px solid #e2e8f0;
+        border-bottom: 1px solid var(--line);
       }
 
       .header-img {
@@ -49,15 +60,16 @@
         object-fit: cover;
         margin: 15px auto 12px;
         display: block;
-        box-shadow: 0 4px 15px rgba(139, 90, 43, 0.35);
-        border: 3px solid rgba(184, 134, 11, 0.5);
+        box-shadow:
+          0 0 0 4px var(--cream),
+          0 0 0 5px var(--line);
+        border: 2px solid var(--gold);
       }
 
       h1 {
-        color: #1b5e20;
+        color: var(--green);
         font-size: 42.5px;
         margin-bottom: 10px;
-        text-shadow: 1px 1px 3px rgba(27, 94, 32, 0.2);
       }
 
       .subtitle {
@@ -87,9 +99,10 @@
         gap: 12px;
         margin: 0 12px 24px;
         padding: 12px 16px;
-        border: 1px solid rgba(184, 134, 11, 0.28);
-        border-radius: 10px;
-        background: linear-gradient(110deg, #f5f8ef, #fffaf0);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--cream);
+        box-shadow: var(--frame);
         color: #36523a;
         font-size: 0.9em;
       }
@@ -116,9 +129,9 @@
       .church-calendar-nav button {
         width: 36px;
         height: 34px;
-        border: 1px solid rgba(36, 99, 50, 0.25);
-        border-radius: 7px;
-        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--cream);
         color: #246332;
         font: inherit;
         font-size: 1.2em;
@@ -127,7 +140,7 @@
       }
 
       .church-calendar-nav button:hover:not(:disabled) {
-        background: #e8f5e9;
+        background: var(--cream-hover);
       }
 
       .church-calendar-nav button:disabled {
@@ -153,19 +166,19 @@
       .prayer-dropdown summary {
         list-style: none;
         user-select: none;
-        padding: 16px 20px;
-        border-radius: 15px;
-        border: 1px solid rgba(184, 134, 11, 0.3);
-        font-size: 1.1em;
-        font-weight: bold;
-        color: #2d3748;
-        background: linear-gradient(180deg, #ffffff 0%, #f5f7f0 100%);
-        box-shadow:
-          0 6px 18px rgba(0, 0, 0, 0.18),
-          inset 0 1px 0 rgba(255, 255, 255, 0.9);
-        cursor: pointer;
         position: relative;
-        padding-right: 48px;
+        padding: 15px 38px;
+        text-align: center;
+        border: 1px solid #b8860b;
+        border-radius: 6px;
+        font-size: 1.1em;
+        font-weight: 700;
+        color: #1b5e20;
+        background: #fffdf6;
+        box-shadow: inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(184, 134, 11, 0.4);
+        cursor: pointer;
+        transition: background 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
       }
 
       .prayer-dropdown summary::-webkit-details-marker {
@@ -173,37 +186,43 @@
       }
 
       .prayer-dropdown summary::after {
-        content: "▾";
+        content: "";
         position: absolute;
-        right: 18px;
+        right: 14px;
         top: 50%;
+        width: 16px;
+        height: 16px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8860b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+          center / contain no-repeat;
         transform: translateY(-50%);
-        color: #b8860b;
-        font-size: 1.1em;
+        transition: transform 0.3s ease;
+      }
+
+      .prayer-dropdown summary:hover {
+        background: #fff8e1;
+      }
+
+      .prayer-dropdown[open] summary {
+        background: #fff8e1;
       }
 
       .prayer-dropdown[open] summary::after {
-        content: "▴";
+        transform: translateY(-50%) rotate(180deg);
       }
 
-      .prayer-dropdown summary:focus {
-        outline: 2px solid rgba(184, 134, 11, 0.5);
-        outline-offset: 2px;
-        box-shadow:
-          0 6px 18px rgba(0, 0, 0, 0.2),
-          0 0 0 3px rgba(184, 134, 11, 0.15),
-          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      .prayer-dropdown summary:focus-visible {
+        outline: 2px solid rgba(184, 134, 11, 0.7);
+        outline-offset: 3px;
       }
 
       .prayer-list {
         margin-top: 10px;
-        background: white;
-        border: 1px solid rgba(184, 134, 11, 0.25);
-        border-radius: 12px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 6px;
         max-height: 330px;
         overflow-y: auto;
         overflow-x: hidden;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
       }
 
       .prayer-search {
@@ -211,9 +230,9 @@
         height: 38px;
         margin-top: 8px;
         padding: 7px 11px;
-        border: 1px solid rgba(184, 134, 11, 0.3);
-        border-radius: 8px;
-        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--cream);
         color: #2d3748;
         font: inherit;
         font-size: 0.9em;
@@ -236,7 +255,7 @@
         text-decoration: none;
         color: #2d3748;
         font-weight: 600;
-        border-bottom: 1px solid #eef0f5;
+        border-bottom: 1px solid rgba(184, 134, 11, 0.2);
         transition: background 0.2s ease;
       }
 
@@ -248,12 +267,13 @@
         border-bottom: none;
       }
 
-      .prayer-list a:hover {
-        background: linear-gradient(135deg, #f0f7e6 0%, #e8f5e0 100%);
+      .prayer-list-alt a:nth-child(even) {
+        background: var(--cream-deep);
       }
 
-      .prayer-list-alt a:nth-child(even) {
-        background: #f0f0f0;
+      .prayer-list a:hover,
+      .prayer-list-alt a:nth-child(even):hover {
+        background: var(--cream-hover);
       }
 
       .prayer-link {
@@ -277,11 +297,12 @@
       }
 
       .section {
-        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-        border-radius: 15px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 8px;
         padding: 16px;
         margin-bottom: 24px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--frame);
       }
 
       .section--psalm {
@@ -290,7 +311,7 @@
       }
 
       .section h2 {
-        color: #2d3748;
+        color: var(--green);
         font-size: 1.3em;
         margin-bottom: 16px;
         text-align: center;
@@ -311,12 +332,11 @@
       }
 
       .prayer-text {
-        background: white;
+        background: #fff;
         padding: 20px;
-        border-radius: 10px;
-        border-left: 4px solid #b8860b;
+        border: 1px solid var(--line);
+        border-radius: 6px;
         margin-bottom: 20px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
       }
 
       .prayer-continuation {
@@ -330,23 +350,21 @@
       }
 
       .btn-next {
-        background: linear-gradient(135deg, #2e7d32 0%, #b8860b 100%);
-        padding: 20px;
-        border-radius: 15px;
+        background: var(--cream);
+        padding: 14px 28px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
         text-align: center;
         text-decoration: none;
-        color: white;
-        font-weight: bold;
+        color: var(--green);
+        font-weight: 700;
         font-size: 1.1em;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: background 0.2s ease;
+        box-shadow: var(--frame);
       }
 
       .btn-next:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        background: var(--cream-deep);
       }
 
       /* Featured giorgi card */
@@ -605,19 +623,16 @@
       }
 
       .name-item {
-        background: white;
+        background: #fff;
         padding: 10px 15px;
-        border-radius: 8px;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease;
+        border: 1px solid rgba(184, 134, 11, 0.3);
+        border-radius: 4px;
+        transition: background 0.2s ease;
         font-size: inherit;
       }
 
       .name-item:hover {
-        transform: scale(1.05);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        background: var(--cream-deep);
       }
 
       .info-btn {
@@ -626,21 +641,20 @@
         justify-content: center;
         width: 30px;
         height: 30px;
-        border: none;
+        border: 1px solid var(--gold);
         border-radius: 50%;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
-        color: white;
+        background: var(--cream);
+        color: var(--green);
         font-size: 0.7em;
         cursor: pointer;
         margin-left: 100px;
         vertical-align: middle;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
         flex-shrink: 0;
-        transition: transform 0.2s ease;
+        transition: background 0.2s ease;
       }
 
       .info-btn:hover {
-        transform: scale(1.2);
+        background: var(--cream-hover);
       }
 
       .info-popup {
@@ -666,41 +680,15 @@
       }
 
       .counter-section {
-        position: relative;
-        overflow: hidden;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
-        background:
-          radial-gradient(
-            circle at 50% 0%,
-            rgba(255, 255, 255, 0.55) 0%,
-            transparent 60%
-          ),
-          linear-gradient(135deg, #c8e6c9 0%, #fff8e1 100%);
-        border-radius: 18px;
-        padding: 24px 18px 24px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 24px 18px;
         margin: 20px 0;
-        box-shadow:
-          0 10px 28px rgba(27, 94, 32, 0.16),
-          0 2px 6px rgba(0, 0, 0, 0.08),
-          inset 0 1px 0 rgba(255, 255, 255, 0.7);
-        border: 1px solid rgba(184, 134, 11, 0.3);
-      }
-
-      .counter-section::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(
-          90deg,
-          #2e7d32 0%,
-          #b8860b 50%,
-          #2e7d32 100%
-        );
+        box-shadow: var(--frame);
       }
 
       .counter-section h2 {
@@ -723,11 +711,6 @@
         padding: 16px 18px;
         margin: 0;
         line-height: 1.75;
-        border-radius: 12px;
-        background: linear-gradient(180deg, #ffffff 0%, #fffdf6 100%);
-        box-shadow:
-          0 4px 14px rgba(0, 0, 0, 0.08),
-          inset 0 0 0 1px rgba(184, 134, 11, 0.12);
       }
 
       .counter-controls {
@@ -761,17 +744,11 @@
         font-size: 1.6em;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
-        color: #1b5e20;
+        color: var(--green);
         margin: 0;
-        border: 2px solid transparent;
-        border-radius: 16px;
-        background:
-          linear-gradient(180deg, #ffffff 0%, #f6faf1 100%) padding-box,
-          linear-gradient(135deg, #e0bf4a 0%, #b8860b 50%, #e0bf4a 100%)
-            border-box;
-        box-shadow:
-          inset 0 2px 5px rgba(27, 94, 32, 0.08),
-          0 6px 16px rgba(184, 134, 11, 0.22);
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        background: #fff;
       }
 
       .counter-buttons {
@@ -785,108 +762,58 @@
 
       .btn {
         padding: 12px 24px;
-        border: none;
-        border-radius: 50px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        background: var(--cream);
+        color: var(--green);
         font-size: 1.2em;
         font-weight: 700;
         cursor: pointer;
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          background 0.2s ease;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: background 0.2s ease;
         min-width: 55px;
         user-select: none;
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
       }
 
-      .btn-next {
-        padding: 10px 20px;
-        border: none;
-        border-radius: 10px;
-        font-size: 1.3em;
-        font-weight: bold;
-        text-decoration: none;
-        cursor: pointer;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-        box-shadow: 0 4px 10px rgba(24, 24, 24, 0.2);
+      .btn:hover {
+        background: var(--cream-deep);
       }
 
       .btn-decrease,
       .btn-increase {
-        position: relative;
-        background:
-          radial-gradient(
-            circle at 32% 24%,
-            rgba(255, 255, 255, 0.38) 0%,
-            rgba(255, 255, 255, 0) 46%
-          ),
-          linear-gradient(145deg, #3d9142 0%, #2e7d32 45%, #1b5e20 100%);
-        color: #fffdf3;
-        border: 2px solid #d4af37;
         border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        min-width: 50px;
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
         padding: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow:
-          0 5px 12px rgba(27, 94, 32, 0.38),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.7);
+        box-shadow: var(--frame);
       }
 
       .btn-decrease svg,
       .btn-increase svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         stroke: currentColor;
-        stroke-width: 3;
+        stroke-width: 2.5;
         stroke-linecap: round;
         fill: none;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
         pointer-events: none;
       }
 
       .btn-reset {
-        background: rgba(255, 255, 255, 0.55);
-        color: #8b6914;
-        border: 1.5px solid rgba(184, 134, 11, 0.6);
-        border-radius: 50px;
         height: 40px;
         padding: 0 20px;
         font-size: 0.9em;
         min-width: 0;
-        box-shadow: none;
-      }
-
-      .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
-      }
-
-      .btn-decrease:hover,
-      .btn-increase:hover {
-        box-shadow:
-          0 9px 18px rgba(27, 94, 32, 0.45),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.85);
-      }
-
-      .btn-reset:hover {
-        background: rgba(184, 134, 11, 0.14);
-        box-shadow: none;
+        color: #8b6914;
       }
 
       .btn:active {
-        transform: scale(0.94);
+        transform: scale(0.96);
       }
 
       .btn:focus-visible {
@@ -898,36 +825,28 @@
         position: fixed;
         bottom: 24px;
         right: 24px;
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
         padding: 0;
-        background:
-          radial-gradient(
-            circle at 32% 24%,
-            rgba(255, 255, 255, 0.38) 0%,
-            rgba(255, 255, 255, 0) 46%
-          ),
-          linear-gradient(145deg, #3d9142 0%, #2e7d32 45%, #1b5e20 100%);
-        border: 2px solid #d4af37;
+        background: var(--cream);
+        border: 1px solid var(--gold);
         border-radius: 50%;
-        color: #fffdf3;
+        color: var(--green);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(14px);
+        transform: translateY(10px);
         box-shadow:
-          0 6px 16px rgba(27, 94, 32, 0.4),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.7);
+          var(--frame),
+          0 4px 12px rgba(0, 0, 0, 0.25);
         transition:
           opacity 0.3s ease,
           transform 0.3s ease,
           visibility 0.3s,
-          box-shadow 0.2s ease;
+          background 0.2s ease;
         -webkit-tap-highlight-color: transparent;
       }
 
@@ -938,33 +857,22 @@
       }
 
       .scroll-top svg {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         stroke: currentColor;
-        stroke-width: 3;
+        stroke-width: 2.5;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
-        transition: transform 0.2s ease;
         pointer-events: none;
       }
 
-      .scroll-top.visible:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          0 10px 20px rgba(27, 94, 32, 0.48),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.85);
-      }
-
-      .scroll-top:hover svg {
-        transform: translateY(-2px);
+      .scroll-top:hover {
+        background: var(--cream-deep);
       }
 
       .scroll-top.visible:active {
-        transform: scale(0.93);
+        transform: scale(0.94);
       }
 
       .scroll-top:focus-visible {
@@ -973,11 +881,10 @@
       }
 
       .psalm-text {
-        background: white;
+        background: #fff;
         padding: 16px;
-        border-radius: 10px;
-        border-left: 4px solid #2e7d32;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--line);
+        border-radius: 6px;
       }
 
       .flower-icon {
@@ -1002,9 +909,9 @@
       .font-btn {
         width: 34px;
         height: 34px;
-        border: 1px solid rgba(184, 134, 11, 0.4);
-        border-radius: 8px;
-        background: rgba(184, 134, 11, 0.1);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--cream);
         color: #b8860b;
         font-size: 1em;
         font-weight: bold;
@@ -1016,14 +923,14 @@
       }
 
       .font-btn:hover {
-        background: rgba(184, 134, 11, 0.28);
+        background: var(--cream-hover);
       }
 
       footer {
         text-align: center;
         margin-top: 32px;
         padding-top: 24px;
-        border-top: 2px solid #e2e8f0;
+        border-top: 1px solid var(--line);
         color: #718096;
       }
 
@@ -1080,11 +987,11 @@
       }
 
       .accordion-item {
-        border: 1px solid rgba(184, 134, 11, 0.2);
-        border-radius: 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
         margin-bottom: 8px;
         overflow: hidden;
-        background: #f9faf5;
+        background: var(--cream);
         display: none;
       }
 
@@ -1095,15 +1002,15 @@
         padding: 10px 14px;
         cursor: pointer;
         font-weight: bold;
-        color: #2e7d32;
-        background: linear-gradient(135deg, #f5f9f0 0%, #f0f5e8 100%);
+        color: var(--green);
+        background: var(--cream-deep);
         user-select: none;
         transition: background 0.2s;
         font-size: 0.95em;
       }
 
       .accordion-header:hover {
-        background: linear-gradient(135deg, #e8f0e0 0%, #dfe8d5 100%);
+        background: var(--cream-hover);
       }
 
       .accordion-header .acc-arrow {
@@ -1140,13 +1047,12 @@
       }
 
       .accordion-item.current {
-        border-color: #b8860b;
-        box-shadow: 0 2px 10px rgba(184, 134, 11, 0.2);
+        border-color: var(--gold);
         display: block;
       }
 
       .accordion-item.current .accordion-header {
-        background: linear-gradient(135deg, #dcedc8 0%, #c8e6c9 100%);
+        background: var(--cream-hover);
       }
 
       .accordion-item.current .accordion-header::after {
@@ -1162,7 +1068,7 @@
 
         .container {
           padding: 16px;
-          border-radius: 18px;
+          border-radius: 8px;
         }
 
         .prayer-links {
@@ -1238,6 +1144,10 @@
       }
 
       @media (max-width: 360px) {
+        .prayer-dropdown summary {
+          font-size: 1.05em;
+        }
+
         body {
           padding: 8px;
         }

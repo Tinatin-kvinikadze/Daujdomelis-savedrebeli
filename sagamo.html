@@ -6,6 +6,17 @@
     <title>საღამოს ლოცვანი</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700&display=swap");
+      :root {
+        --gold: #b8860b;
+        --green: #1b5e20;
+        --cream: #fffdf6;
+        --cream-deep: #fff8e1;
+        --cream-hover: #f7ecc8;
+        --line: rgba(184, 134, 11, 0.45);
+        --frame:
+          inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(184, 134, 11, 0.4);
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -14,7 +25,7 @@
 
       body {
         font-family: "Noto Serif Georgian", Georgia, serif;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        background: linear-gradient(135deg, #1a472a 0%, #2d5a1e 100%);
         min-height: 100vh;
         padding: 8px;
         color: #2d3748;
@@ -24,10 +35,13 @@
       .container {
         max-width: 900px;
         margin: 0 auto;
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 20px;
+        background: var(--cream);
+        border: 1px solid var(--gold);
+        border-radius: 10px;
         padding: 30px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        box-shadow:
+          var(--frame),
+          0 12px 36px rgba(0, 0, 0, 0.25);
       }
 
       .nav-header {
@@ -36,7 +50,7 @@
         align-items: center;
         margin-bottom: 12px;
         padding-bottom: 8px;
-        border-bottom: 2px solid #e2e8f0;
+        border-bottom: 1px solid var(--line);
       }
 
       .nav-row {
@@ -57,26 +71,20 @@
         width: 36px;
         height: 36px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
-        border: 2px solid rgba(184, 134, 11, 0.5);
+        background: var(--cream);
+        border: 1px solid var(--gold);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
-        box-shadow:
-          0 3px 12px rgba(0, 0, 0, 0.2),
-          inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        transition: background 0.2s ease;
+        box-shadow: var(--frame);
         text-decoration: none;
         flex-shrink: 0;
       }
 
       .nav-btn:hover {
-        transform: scale(1.12);
-        box-shadow:
-          0 5px 18px rgba(0, 0, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        border-color: #b8860b;
+        background: var(--cream-deep);
       }
 
       .nav-btn:active {
@@ -90,21 +98,21 @@
       }
 
       .btn-next {
-        background: linear-gradient(135deg, #2e7d32 0%, #b8860b 100%);
-        padding: 10px;
-        border-radius: 15px;
+        background: var(--cream);
+        padding: 10px 24px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
         text-align: center;
         text-decoration: none;
-        color: white;
-        font-weight: bold;
+        color: var(--green);
+        font-weight: 700;
         font-size: 1.1em;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: background 0.2s ease;
+        box-shadow: var(--frame);
       }
 
       .btn-next:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        background: var(--cream-deep);
       }
 
       .cross-icon {
@@ -115,37 +123,36 @@
       }
 
       h1 {
-        color: #b8860b;
+        color: var(--green);
         font-size: 1.6em;
         text-align: center;
         margin-bottom: 0;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
       }
 
       .prayer-section {
-        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-        border-radius: 12px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 8px;
         padding: 10px;
         margin-bottom: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--frame);
       }
 
       .prayer-title {
-        color: #2d3748;
+        color: var(--green);
         font-size: 1.1em;
         font-weight: bold;
         margin-bottom: 8px;
         text-align: center;
         padding-bottom: 5px;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        border-bottom: 1px solid var(--line);
       }
 
       .prayer-text {
-        background: white;
+        background: #fff;
         padding: 10px;
-        border-radius: 10px;
-        border-left: 4px solid #b8860b;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--line);
+        border-radius: 6px;
         font-size: 1.05em;
       }
 
@@ -160,20 +167,21 @@
       }
 
       .special-section {
-        background: linear-gradient(135deg, #c8e6c9 0%, #fff8e1 100%);
+        background: var(--cream-deep);
       }
 
       .final-section {
-        background: linear-gradient(135deg, #c8e6c9 0%, #fff8e1 100%);
+        background: var(--cream-deep);
       }
 
       .audio-section {
-        background: linear-gradient(135deg, #e8f0e0 0%, #dfe8d5 100%);
-        border-radius: 12px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 8px;
         padding: 15px 20px;
         margin: 20px 0;
         text-align: center;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--frame);
       }
 
       .audio-section p {
@@ -204,36 +212,28 @@
         position: fixed;
         bottom: 24px;
         right: 24px;
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
         padding: 0;
-        background:
-          radial-gradient(
-            circle at 32% 24%,
-            rgba(255, 255, 255, 0.38) 0%,
-            rgba(255, 255, 255, 0) 46%
-          ),
-          linear-gradient(145deg, #3d9142 0%, #2e7d32 45%, #1b5e20 100%);
-        border: 2px solid #d4af37;
+        background: var(--cream);
+        border: 1px solid var(--gold);
         border-radius: 50%;
-        color: #fffdf3;
+        color: var(--green);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(14px);
+        transform: translateY(10px);
         box-shadow:
-          0 6px 16px rgba(27, 94, 32, 0.4),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.7);
+          var(--frame),
+          0 4px 12px rgba(0, 0, 0, 0.25);
         transition:
           opacity 0.3s ease,
           transform 0.3s ease,
           visibility 0.3s,
-          box-shadow 0.2s ease;
+          background 0.2s ease;
         -webkit-tap-highlight-color: transparent;
         z-index: 1000;
       }
@@ -245,33 +245,22 @@
       }
 
       .scroll-top svg {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         stroke: currentColor;
-        stroke-width: 3;
+        stroke-width: 2.5;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
-        transition: transform 0.2s ease;
         pointer-events: none;
       }
 
-      .scroll-top.visible:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          0 10px 20px rgba(27, 94, 32, 0.48),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.85);
-      }
-
-      .scroll-top:hover svg {
-        transform: translateY(-2px);
+      .scroll-top:hover {
+        background: var(--cream-deep);
       }
 
       .scroll-top.visible:active {
-        transform: scale(0.93);
+        transform: scale(0.94);
       }
 
       .scroll-top:focus-visible {
@@ -287,7 +276,7 @@
         margin-top: 25px;
         padding-top: 20px;
         padding-bottom: 20px;
-        border-top: 2px solid #e2e8f0;
+        border-top: 1px solid var(--line);
       }
 
       @media (max-width: 768px) {
@@ -326,9 +315,9 @@
       .font-btn {
         width: 34px;
         height: 34px;
-        border: 1px solid rgba(184, 134, 11, 0.4);
-        border-radius: 8px;
-        background: rgba(184, 134, 11, 0.1);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--cream);
         color: #b8860b;
         font-size: 1em;
         font-weight: bold;
@@ -340,7 +329,7 @@
       }
 
       .font-btn:hover {
-        background: rgba(184, 134, 11, 0.28);
+        background: var(--cream-hover);
       }
     </style>
   </head>
@@ -349,7 +338,7 @@
       <div class="nav-header">
         <div class="nav-row">
           <a href="fsalmuni.html" class="nav-btn">
-            <span style="color: white; font-size: 18px; font-weight: bold"
+            <span style="color: var(--green); font-size: 18px; font-weight: bold"
               >&#10094;</span
             >
           </a>
@@ -859,12 +848,7 @@
       </div>
 
       <div class="nav-bottom" style="justify-content: left; padding-left: 15px">
-        <a
-          href="index.html"
-          class="btn-next"
-          style="background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)"
-          >მთავარი გვერდი</a
-        >
+        <a href="index.html" class="btn-next">მთავარი გვერდი</a>
       </div>
     </div>
 
