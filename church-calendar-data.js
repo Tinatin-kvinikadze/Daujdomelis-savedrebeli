@@ -2,8 +2,8 @@ window.churchCalendarData = {
   "date": {
     "year": 2026,
     "month": 12,
-    "day": 8
+    "day": 9
   },
-  "saints": "მღვდელმოწამეთა კლიმენტი რომის პაპისა (101) და პეტრესი, ალექსანდრიელი ეპისკოპოსისა (311); ღირსისა პეტრე მდუმარისა (დაახლ. 429).",
-  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/08"
+  "saints": "ღირსისა ალვიპი მესვეტისა (VII); ღირსისა იაკობ განდეგილისა (457).",
+  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/09"
 };
