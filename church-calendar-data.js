@@ -2,8 +2,8 @@ window.churchCalendarData = {
   "date": {
     "year": 2026,
     "month": 12,
-    "day": 9
+    "day": 10
   },
-  "saints": "ღირსისა ალვიპი მესვეტისა (VII); ღირსისა იაკობ განდეგილისა (457).",
-  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/09"
+  "saints": "დიდმოწამისა იაკობ სპარსისა (421); ღირსისა პალადისა (VI-VII); ღირსმოწამეთა 17-თა მონოზონთა ინდოეთს (IV); ღირსისა რომანოზისა (V).",
+  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/10"
 };
