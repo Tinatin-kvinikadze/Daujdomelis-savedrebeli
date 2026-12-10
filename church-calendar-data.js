@@ -2,8 +2,8 @@ window.churchCalendarData = {
   "date": {
     "year": 2026,
     "month": 12,
-    "day": 10
+    "day": 11
   },
-  "saints": "დიდმოწამისა იაკობ სპარსისა (421); ღირსისა პალადისა (VI-VII); ღირსმოწამეთა 17-თა მონოზონთა ინდოეთს (IV); ღირსისა რომანოზისა (V).",
-  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/10"
+  "saints": "ღირსმოწამისა და აღმსარებელისა სტეფანე ახლისა (767); მოწამისა ირინარხესი და მისთანა შვიდთა წმიდათა დედათა (303); მოწამეთა: სტეფანესი, ბასილისა, გრიგოლისა, სხვა გრიგოლისა, იოანესი და სხვათა მრავალთა (VIII).",
+  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/11"
 };
