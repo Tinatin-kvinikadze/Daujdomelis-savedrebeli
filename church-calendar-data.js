@@ -2,8 +2,8 @@ window.churchCalendarData = {
   "date": {
     "year": 2026,
     "month": 12,
-    "day": 14
+    "day": 15
   },
-  "saints": "წინასწარმეტყველისა ნაუმისა (VII ს. ქრისტეს შობამდე); მართლისა ფილარეტ მოწყალისა (792); მოწამისა ანანია სპარსისა.",
-  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/14"
+  "saints": "ღირსისა ისესი, წილკნელი ეპისკოპოსისა (VI); წინასწარმეტყველისა ამბაკუმისა (VII ს. ქრისტეს შობამდე); მოწამისა მიროპიასი (დაახ. 251); ღირსთა: იოანესი, ირაკლემონისა, ანდრიასი და თეოფილესი (IV).",
+  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/15"
 };
