@@ -2,8 +2,8 @@ window.churchCalendarData = {
   "date": {
     "year": 2026,
     "month": 12,
-    "day": 28
+    "day": 29
   },
-  "saints": "მღვდელმოწამისა ელევთერისა და დედისა მისისა მოწამისა ანთიასი და მოწამისა კორივი ეპარხოსისა (II); ღირსისა პავლე ლატრელისა (955); მოწამისა ელევთერისა (305-311); ღირსისა პარდოს განდეგილისა (VI).",
-  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/28"
+  "saints": "წინასწარმეტყველისა ანგეასი (500 წ. ქრისტეს შობამდე); მოწამისა მარინისა (III); ნეტარისა თეოფანია დედოფლისა (893-894).",
+  "url": "https://sasoeba.ge/ka/kalendari/mtskheturi-g-mtatsmindelis/2026/12/29"
 };
