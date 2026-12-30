@@ -6,80 +6,148 @@
     <title>დაუჯდომელი წმიდა კეთილმსახური მეფისა თამარისა</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700&display=swap");
+      :root {
+        --gold: #b8860b;
+        --green: #1b5e20;
+        --cream: #fffdf6;
+        --cream-deep: #fff8e1;
+        --cream-hover: #f7ecc8;
+        --line: rgba(184, 134, 11, 0.45);
+        --frame:
+          inset 0 0 0 3px #fffdf6, inset 0 0 0 4px rgba(184, 134, 11, 0.4);
+      }
+
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
       }
+
       body {
         font-family: "Noto Serif Georgian", Georgia, serif;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+        background: linear-gradient(135deg, #1a472a 0%, #2d5a1e 100%);
         min-height: 100vh;
-        padding: 8px;
+        padding: 12px;
         color: #2d3748;
         line-height: 1.8;
       }
+
       .container {
         max-width: 900px;
         margin: 0 auto;
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        background: var(--cream);
+        border: 1px solid var(--gold);
+        border-radius: 10px;
+        box-shadow:
+          var(--frame),
+          0 12px 36px rgba(0, 0, 0, 0.25);
         padding: 30px;
       }
+
       header {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 42px;
-        margin-bottom: 14px;
-        padding: 6px 12px 6px 48px;
-        border-radius: 14px;
-        border: 1px solid rgba(184, 134, 11, 0.25);
-        background: linear-gradient(135deg, #f5f9f0 0%, #f0f5e8 100%);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        min-height: 48px;
+        margin-bottom: 16px;
+        padding: 4px 48px 14px;
+        border-bottom: 1px solid var(--line);
       }
+
       .top-back {
         position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
+        left: 0;
+        top: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--cream);
+        border: 1px solid var(--gold);
+        box-shadow: var(--frame);
+        color: var(--green);
         text-decoration: none;
-        font-size: 20px;
+        font-size: 18px;
         font-weight: bold;
-        color: white;
-        background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        line-height: 1;
+        transition: background 0.2s ease;
       }
-      .header-title {
-        color: #b8860b;
-        font-size: 1.05em;
-        font-weight: bold;
-        text-align: center;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.12);
-        line-height: 1.35;
+
+      .top-back:hover {
+        background: var(--cream-deep);
+      }
+
+      .top-back:active {
+        transform: scale(0.95);
+      }
+
+      .header-title,
+      h1 {
         flex: 1;
+        margin: 0;
+        padding: 0;
+        color: var(--green);
+        font-size: 1.3em;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.45;
       }
+
+      h1 {
+        font-size: 1.6em;
+      }
+
+      .subtitle {
+        color: #718096;
+        font-size: 1.05em;
+        font-style: italic;
+        margin-top: 6px;
+      }
+
+      .header-icon {
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--gold);
+        box-shadow: var(--frame);
+        background: var(--cream-deep);
+        flex-shrink: 0;
+      }
+
       .section {
-        background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-        border-radius: 15px;
-        padding: 10px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px;
         margin-bottom: 20px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--frame);
       }
+
+      .section h2 {
+        color: var(--green);
+        font-size: 1.3em;
+        margin-bottom: 16px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .section h2::before,
+      .section h2::after {
+        content: "✦";
+        color: var(--gold);
+      }
+
       .prayer-text {
-        background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
-        padding: 24px 20px;
-        border-radius: 10px;
-        border-left: 4px solid #b8860b;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        text-align: left;
         font-size: 18px;
       }
       .content {
@@ -89,31 +157,43 @@
         font-size: 18px;
         color: #2d3748;
       }
+
+      .cross-icon {
+        text-align: center;
+        margin-bottom: 16px;
+        font-size: 2em;
+      }
+
       .font-controls {
         display: flex;
         justify-content: flex-end;
+        align-items: center;
         gap: 8px;
         margin-bottom: 12px;
-        align-items: center;
       }
+
       .font-controls-right {
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 6px;
+        margin-left: auto;
       }
+
       .font-label {
-        font-size: 0.95em;
+        font-size: 0.85em;
         color: #718096;
+        margin-right: 2px;
       }
+
       .font-btn {
-        width: 42px;
-        height: 42px;
-        border: 1px solid rgba(184, 134, 11, 0.4);
-        border-radius: 8px;
-        background: rgba(184, 134, 11, 0.1);
-        color: #b8860b;
-        font-size: 1.15em;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--cream);
+        color: var(--gold);
+        font-size: 1em;
         font-weight: bold;
         cursor: pointer;
         display: inline-flex;
@@ -121,63 +201,81 @@
         justify-content: center;
         transition: background 0.2s;
       }
+
       .font-btn:hover {
-        background: rgba(184, 134, 11, 0.28);
+        background: var(--cream-hover);
       }
+
       .nav-bottom {
         text-align: center;
-        padding: 20px 0 10px;
+        padding: 12px 0 4px;
       }
+
       .btn-next {
-        background: linear-gradient(135deg, #2e7d32 0%, #b8860b 100%);
-        padding: 16px 20px;
-        border-radius: 15px;
+        display: block;
+        width: fit-content;
+        margin: 20px auto 8px;
+        padding: 12px 24px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        background: var(--cream);
+        box-shadow: var(--frame);
+        color: var(--green);
+        text-align: center;
         text-decoration: none;
-        color: white;
-        font-weight: bold;
-        font-size: 1.05em;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        display: inline-block;
+        font-size: 1.1em;
+        font-weight: 700;
+        transition: background 0.2s ease;
       }
+
+      .nav-bottom .btn-next {
+        margin-top: 0;
+      }
+
       .btn-next:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        background: var(--cream-deep);
       }
+
+      .btn-next:focus-visible {
+        outline: 2px solid rgba(184, 134, 11, 0.8);
+        outline-offset: 3px;
+      }
+
+      #myBtn {
+        display: none;
+      }
+
+      .arrow-back {
+        display: inline-block;
+        margin-top: 20px;
+      }
+
       .scroll-top {
         position: fixed;
         bottom: 24px;
         right: 24px;
-        width: 52px;
-        height: 52px;
+        width: 46px;
+        height: 46px;
         padding: 0;
-        background:
-          radial-gradient(
-            circle at 32% 24%,
-            rgba(255, 255, 255, 0.38) 0%,
-            rgba(255, 255, 255, 0) 46%
-          ),
-          linear-gradient(145deg, #3d9142 0%, #2e7d32 45%, #1b5e20 100%);
-        border: 2px solid #d4af37;
+        background: var(--cream);
+        border: 1px solid var(--gold);
         border-radius: 50%;
-        color: #fffdf3;
+        color: var(--green);
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(14px);
+        transform: translateY(10px);
         box-shadow:
-          0 6px 16px rgba(27, 94, 32, 0.4),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.7);
+          var(--frame),
+          0 4px 12px rgba(0, 0, 0, 0.25);
         transition:
           opacity 0.3s ease,
           transform 0.3s ease,
           visibility 0.3s,
-          box-shadow 0.2s ease;
+          background 0.2s ease;
         -webkit-tap-highlight-color: transparent;
         z-index: 1000;
       }
@@ -189,58 +287,59 @@
       }
 
       .scroll-top svg {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         stroke: currentColor;
-        stroke-width: 3;
+        stroke-width: 2.5;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
-        transition: transform 0.2s ease;
         pointer-events: none;
       }
 
-      .scroll-top.visible:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          0 10px 20px rgba(27, 94, 32, 0.48),
-          inset 0 -3px 5px rgba(0, 0, 0, 0.22),
-          inset 0 1px 1px rgba(255, 255, 255, 0.35),
-          0 0 0 3px rgba(255, 255, 255, 0.85);
-      }
-
-      .scroll-top:hover svg {
-        transform: translateY(-2px);
+      .scroll-top:hover {
+        background: var(--cream-deep);
       }
 
       .scroll-top.visible:active {
-        transform: scale(0.93);
+        transform: scale(0.94);
       }
 
       .scroll-top:focus-visible {
         outline: 2px solid rgba(184, 134, 11, 0.9);
         outline-offset: 4px;
       }
+
       @media (max-width: 768px) {
         .container {
-          padding: 2px;
+          padding: 16px;
+          border-radius: 8px;
         }
-        .top-back {
-          width: 30px;
-          height: 30px;
-          font-size: 18px;
-          left: 10px;
-        }
+
         header {
-          min-height: 40px;
-          padding: 6px 10px 6px 44px;
+          padding: 4px 44px 12px;
         }
+
+        h1 {
+          font-size: 1.4em;
+        }
+
         .prayer-text {
-          padding: 18px 14px;
+          padding: 16px;
         }
+
         .content {
           font-size: 17px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        body {
+          padding: 8px;
+        }
+
+        .container {
+          padding: 12px;
         }
       }
     </style>
